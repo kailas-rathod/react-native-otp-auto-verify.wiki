@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  
+  <title>Auto Verify OTP in React Native | SMS Retriever API | No SMS Permission</title>
+
+  <!-- SEO Meta Keywords -->
+  <meta name="keywords" content="
+    react native otp auto verify,
+    sms retriever api react native,
+    otp autofill android react native,
+    no permission otp react native,
+    react native otp autofill ios,
+    automatic otp detection react native,
+    otp verification without sms permission,
+    react native otp listener,
+    turbomodule otp react native,
+    secure otp verification mobile apps
+  ">
+
+  <!-- SEO Description -->
+  <meta name="description" content="Learn how to implement automatic OTP verification in React Native using SMS Retriever API (Android) and native OTP AutoFill (iOS) without SMS permissions.">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f9f9f9;
+      color: #333;
+    }
+    h1, h2, h3 {
+      color: #222;
+    }
+    pre {
+      background: #1e1e1e;
+      color: #fff;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 6px;
+    }
+    code {
+      color: #00d4ff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+    th, td {
+      padding: 10px;
+      text-align: left;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    .section {
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🚀 How to Auto-Verify OTP in React Native (No SMS Permission Required)</h1>
+
+  <p>
+    Manual OTP entry creates friction in mobile onboarding and reduces conversion rates.
+    This guide shows how to implement automatic OTP verification in React Native using
+    the Google SMS Retriever API (Android) and native OTP AutoFill (iOS) with
+    <code>react-native-otp-auto-verify</code>.
+  </p>
+
+  <hr/>
+
+  <div class="section">
+    <h2>⚡ Why use <code>react-native-otp-auto-verify</code>?</h2>
+    <p>Many OTP libraries rely on sensitive permissions like <code>READ_SMS</code>, which can lead to Play Store rejection or user distrust.</p>
+
+    <ul>
+      <li>✅ No SMS Permission Required (Play Store compliant)</li>
+      <li>✅ Uses SMS Retriever API (official Google solution)</li>
+      <li>✅ Built for React Native New Architecture (TurboModules ready)</li>
+      <li>✅ Secure OTP detection via app hash validation</li>
+      <li>✅ Lightweight and easy to integrate</li>
+    </ul>
+  </div>
+
+  <!-- Remaining content unchanged -->
+
+  <div class="section">
+    <h2>🔍 SEO Keywords</h2>
+    <p>
+      react native otp auto verify, sms retriever api react native,
+      otp autofill android react native, no permission otp react native,
+      react native otp autofill ios, automatic otp detection react native,
+      otp verification without sms permission, react native otp listener,
+      turbomodule otp react native, secure otp verification mobile apps
+    </p>
+  </div>
+
+</body>
+</html>
