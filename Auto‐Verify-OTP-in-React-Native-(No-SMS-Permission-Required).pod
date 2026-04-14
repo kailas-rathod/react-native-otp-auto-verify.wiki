@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Auto Verify OTP in React Native</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f9f9f9;
+      color: #333;
+    }
+    h1, h2, h3 {
+      color: #222;
+    }
+    pre {
+      background: #1e1e1e;
+      color: #fff;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 6px;
+    }
+    code {
+      color: #00d4ff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+    th, td {
+      padding: 10px;
+      text-align: left;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    .section {
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🚀 How to Auto-Verify OTP in React Native (No SMS Permission Required)</h1>
+
+  <p>
+    Manual OTP entry creates friction in mobile onboarding and reduces conversion rates.
+    This guide shows how to implement automatic OTP verification in React Native using
+    the Google SMS Retriever API (Android) and native OTP AutoFill (iOS) with
+    <code>react-native-otp-auto-verify</code>.
+  </p>
+
+  <hr/>
+
+  <div class="section">
+    <h2>⚡ Why use <code>react-native-otp-auto-verify</code>?</h2>
+    <p>Many OTP libraries rely on sensitive permissions like <code>READ_SMS</code>, which can lead to Play Store rejection or user distrust.</p>
+
+    <ul>
+      <li>✅ No SMS Permission Required (Play Store compliant)</li>
+      <li>✅ Uses SMS Retriever API (official Google solution)</li>
+      <li>✅ Built for React Native New Architecture (TurboModules ready)</li>
+      <li>✅ Secure OTP detection via app hash validation</li>
+      <li>✅ Lightweight and easy to integrate</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>📋 Requirements</h2>
+    <table>
+      <tr>
+        <th>Requirement</th>
+        <th>Details</th>
+      </tr>
+      <tr>
+        <td>React Native</td>
+        <td>0.60+</td>
+      </tr>
+      <tr>
+        <td>Android</td>
+        <td>minSdkVersion 24+</td>
+      </tr>
+      <tr>
+        <td>iOS</td>
+        <td>Native OTP AutoFill support</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>📦 Installation</h2>
+    <pre><code>npm install react-native-otp-auto-verify
+# or
+yarn add react-native-otp-auto-verify</code></pre>
+  </div>
+
+  <div class="section">
+    <h2>🛠️ Implementation Guide</h2>
+
+    <h3>🔑 1. Retrieve Your App Hash (Android)</h3>
+    <pre><code>import { getHash } from 'react-native-otp-auto-verify';
+
+async function fetchHash() {
+  const hashes = await getHash();
+  console.log('App Hash:', hashes[0]);
+}</code></pre>
+
+    <p><strong>⚠️ Important:</strong></p>
+    <ul>
+      <li>Hash differs between debug and release builds</li>
+      <li>Always use the release hash in production</li>
+    </ul>
+
+    <h3>📩 2. Configure Correct SMS Format</h3>
+
+    <p><strong>✅ Example SMS</strong></p>
+    <pre><code>Your verification code is 123456
+
+FA+9qCX9VSu</code></pre>
+
+    <p><strong>Rules:</strong></p>
+    <ul>
+      <li>OTP must be 4–8 digits</li>
+      <li>Message must be ≤ 140 bytes</li>
+      <li>App hash must be on the last line</li>
+      <li>No extra characters after the hash</li>
+    </ul>
+
+    <p><strong>❌ If the hash is missing or incorrect → OTP will NOT be detected</strong></p>
+
+    <h3>⚛️ 3. Implement OTP Auto Verification (React Hook)</h3>
+    <pre><code>import React, { useEffect } from 'react';
+import { View, Text } from 'react-native';
+import { useOtpVerification } from 'react-native-otp-auto-verify';
+
+export function OtpVerificationScreen() {
+  const {
+    otp,
+    timeoutError,
+    startListening,
+    stopListening,
+  } = useOtpVerification({
+    numberOfDigits: 6,
+  });
+
+  useEffect(() => {
+    startListening();
+
+    return () => {
+      stopListening();
+    };
+  }, []);
+
+  return (
+    &lt;View&gt;
+      &lt;Text&gt;OTP: {otp ?? 'Waiting for SMS...'}&lt;/Text&gt;
+      {timeoutError && &lt;Text&gt;Timeout. Please resend OTP.&lt;/Text&gt;}
+    &lt;/View&gt;
+  );
+}</code></pre>
+
+  </div>
+
+  <div class="section">
+    <h2>📱 iOS OTP AutoFill (Native Support)</h2>
+    <pre><code>import { TextInput } from 'react-native';
+
+&lt;TextInput
+  keyboardType="number-pad"
+  textContentType="oneTimeCode"
+  autoComplete="sms-otp"
+  maxLength={6}
+/&gt;</code></pre>
+  </div>
+
+  <div class="section">
+    <h2>🧠 How It Works</h2>
+
+    <h3>Android (SMS Retriever API)</h3>
+    <ol>
+      <li>App starts OTP listener</li>
+      <li>SMS arrives with app hash</li>
+      <li>Google Play Services validates message</li>
+      <li>OTP is extracted and returned to app</li>
+    </ol>
+
+    <h3>iOS (AutoFill)</h3>
+    <ol>
+      <li>OTP SMS received</li>
+      <li>iOS detects OTP pattern</li>
+      <li>Suggests OTP in keyboard</li>
+      <li>User taps to autofill</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2>🏗️ Architecture Support</h2>
+    <ul>
+      <li>✅ React Native Old Architecture</li>
+      <li>✅ React Native New Architecture (TurboModules)</li>
+    </ul>
+
+    <p><strong>Enable New Architecture (Optional)</strong></p>
+    <pre><code># android/gradle.properties
+newArchEnabled=true</code></pre>
+  </div>
+
+  <div class="section">
+    <h2>⚠️ Troubleshooting</h2>
+    <ul>
+      <li><strong>OTP Not Detected</strong>
+        <ul>
+          <li>SMS format incorrect</li>
+          <li>Hash mismatch</li>
+          <li>Hash not in last line</li>
+        </ul>
+      </li>
+      <li><strong>Works in Debug but Not in Release</strong>
+        <ul>
+          <li>Hash is different per build</li>
+          <li>Use release hash in backend</li>
+        </ul>
+      </li>
+      <li><strong>Timeout Error</strong>
+        <ul>
+          <li>SMS not received within ~5 minutes</li>
+          <li>Restart listener using <code>startListening()</code></li>
+        </ul>
+      </li>
+      <li><strong>SMS Gateway Issues</strong>
+        <ul>
+          <li>Some providers modify SMS format</li>
+          <li>Ensure message is delivered exactly as required</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>🔐 Security Advantages</h2>
+    <ul>
+      <li>❌ No access to user SMS inbox</li>
+      <li>✅ Uses Google-verified SMS retrieval</li>
+      <li>✅ Prevents OTP interception</li>
+      <li>✅ Fully compliant with Play Store policies</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>💡 Use Cases</h2>
+    <ul>
+      <li>Login / Signup OTP</li>
+      <li>Banking & fintech apps</li>
+      <li>Payment verification</li>
+      <li>Phone number authentication</li>
+      <li>Two-factor authentication (2FA)</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>🔍 SEO Keywords</h2>
+    <p>
+      react native otp auto verify, sms retriever api react native,
+      otp autofill android react native, no permission otp react native,
+      turbomodule otp react native
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>🔗 Links</h2>
+    <ul>
+      <li><a href="https://github.com/kailas-rathod/react-native-otp-auto-verify" target="_blank">GitHub</a></li>
+      <li><a href="https://www.npmjs.com/package/react-native-otp-auto-verify" target="_blank">NPM</a></li>
+    </ul>
+  </div>
+
+</body>
+</html>
